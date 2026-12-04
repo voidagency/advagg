@@ -197,13 +197,13 @@ class SettingsForm extends ConfigFormBase {
     $form['compression']['css_gzip'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Gzip CSS assets'),
-      '#default_value' => $this->config('system.performance')->get('css.gzip'),
+      '#default_value' => $this->config('system.performance')->get('css.compress') ?? $this->config('system.performance')->get('css.gzip'),
       '#description' => $this->t('This should be enabled unless you are experiencing corrupted compressed asset files.'),
     ];
     $form['compression']['js_gzip'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Gzip JavaScript assets'),
-      '#default_value' => $this->config('system.performance')->get('js.gzip'),
+      '#default_value' => $this->config('system.performance')->get('js.compress') ?? $this->config('system.performance')->get('js.gzip'),
       '#description' => $this->t('This should be enabled unless you are experiencing corrupted compressed asset files.'),
     ];
     $brotli_available = function_exists('brotli_compress');
@@ -416,10 +416,12 @@ class SettingsForm extends ConfigFormBase {
       ->set('symlinks', $form_state->getValue('symlinks'))
       ->set('symlinksifownermatch', $form_state->getValue('symlinksifownermatch'))
       ->save();
+    // Drupal 11.4 renamed system.performance css.gzip / js.gzip to compress.
+    $compress_key = $this->config('system.performance')->get('css.compress') === NULL ? 'gzip' : 'compress';
     $this->config('system.performance')
       ->set('stale_file_threshold', $form_state->getValue('stale_file_threshold'))
-      ->set('css.gzip', $form_state->getValue('css_gzip'))
-      ->set('js.gzip', $form_state->getValue('js_gzip'))
+      ->set('css.' . $compress_key, $form_state->getValue('css_gzip'))
+      ->set('js.' . $compress_key, $form_state->getValue('js_gzip'))
       ->save();
 
     // If changed options regenerate the .htaccess files.

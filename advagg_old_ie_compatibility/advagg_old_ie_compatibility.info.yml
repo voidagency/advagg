@@ -1,7 +1,7 @@
 name: 'AdvAgg Old Internet Explorer Compatibility Enhancer'
 description: 'Provides some enhanced compatibility with outdated Internet Explorer versions.'
 package: 'Advanced CSS/JS Aggregation'
-core_version_requirement: ^9|^10
+core_version_requirement: ^10.3 || ^11
 dependencies:
   - advagg:advagg
 type: module

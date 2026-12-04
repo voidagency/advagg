@@ -315,7 +315,10 @@ abstract class AssetOptimizer {
    *   True if asset type can/should be gzipped.
    */
   protected function shouldGZip() {
-    if (extension_loaded('zlib') && \Drupal::config('system.performance')->get($this->extension . '.gzip')) {
+    // Drupal 11.4 renamed system.performance css.gzip / js.gzip to compress.
+    $performance = \Drupal::config('system.performance');
+    $compress = $performance->get($this->extension . '.compress') ?? $performance->get($this->extension . '.gzip');
+    if (extension_loaded('zlib') && $compress) {
       return TRUE;
     }
     return FALSE;

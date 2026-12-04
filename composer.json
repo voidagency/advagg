@@ -35,7 +35,7 @@
     }
   },
   "require": {
-    "drupal/core": "^9.3 || ^10",
+    "drupal/core": "^10.3 || ^11",
     "tubalmartin/cssmin": "^4.1"
   }
 }

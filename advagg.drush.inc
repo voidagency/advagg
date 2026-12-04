@@ -122,7 +122,7 @@ function drush_advagg_force_new_aggregates() {
   $new_value = $config->get('global_counter') + 1;
   $config->set('global_counter', $new_value)->save();
   \Drupal::logger(dt('Global counter is now set to @new_value', ['@new_value' => $new_value]), 'ok');
-  _drupal_flush_css_js();
+  \Drupal::service('asset.query_string')->reset();
 }
 
 /**

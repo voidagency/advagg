@@ -143,7 +143,7 @@ class AdvaggCommands extends DrushCommands {
     $new_value = $this->advaggConfig->get('global_counter') + 1;
     $this->advaggConfig->set('global_counter', $new_value)->save();
     $this->logger()->notice(dt('Global counter is now set to @new_value', ['@new_value' => $new_value]));
-    _drupal_flush_css_js();
+    \Drupal::service('asset.query_string')->reset();
   }
 
 }

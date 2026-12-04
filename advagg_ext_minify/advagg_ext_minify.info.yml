@@ -1,7 +1,7 @@
 name: 'AdvAgg External Minification'
 description: 'Minify Javascript and/or CSS with a command line minifier.'
 package: 'Advanced CSS/JS Aggregation'
-core_version_requirement: ^9.3 || ^10
+core_version_requirement: ^10.3 || ^11
 dependencies:
   - advagg:advagg
 type: module

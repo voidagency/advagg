@@ -5,6 +5,7 @@ namespace Drupal\advagg_validator\Form;
 use DOMDocument;
 use Drupal\advagg\AdvaggSettersTrait;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Utility\Error;
 use GuzzleHttp\Exception\RequestException;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -208,10 +209,10 @@ class CssW3Form extends BaseValidatorForm {
         ->getBody();
     }
     catch (RequestException $e) {
-      watchdog_exception('AdvAgg Validator', $e);
+      Error::logException(\Drupal::logger('advagg_validator'), $e);
     }
     catch (\Exception $e) {
-      watchdog_exception('AdvAgg Validator', $e);
+      Error::logException(\Drupal::logger('advagg_validator'), $e);
     }
     if (!empty($data)) {
       // Parse XML and return info.
