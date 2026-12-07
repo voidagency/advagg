@@ -2,7 +2,7 @@
 
 namespace Drupal\advagg\Asset;
 
-use Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 
@@ -14,7 +14,7 @@ class CssOptimizer extends AssetOptimizer {
   /**
    * {@inheritdoc}
    */
-  public function __construct(ConfigFactoryInterface $config_factory, ContainerAwareEventDispatcher $event_dispatcher, CacheBackendInterface $cache) {
+  public function __construct(ConfigFactoryInterface $config_factory, EventDispatcherInterface $event_dispatcher, CacheBackendInterface $cache) {
     $this->extension = 'css';
     parent::__construct($config_factory, $event_dispatcher, $cache);
   }

@@ -2,7 +2,7 @@
 
 namespace Drupal\advagg\Asset;
 
-use Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Component\Utility\Crypt;
@@ -52,7 +52,7 @@ abstract class AssetOptimizer {
   /**
    * Event Dispatcher service.
    *
-   * @var \Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher
+   * @var \Symfony\Contracts\EventDispatcher\EventDispatcherInterface
    */
   protected $eventDispatcher;
 
@@ -117,12 +117,12 @@ abstract class AssetOptimizer {
    *
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   A config factory for retrieving required config objects.
-   * @param \Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher $event_dispatcher
+   * @param \Symfony\Contracts\EventDispatcher\EventDispatcherInterface $event_dispatcher
    *   The event dispatcher.
    * @param \Drupal\Core\Cache\CacheBackendInterface $cache
    *   The AdvAgg cache.
    */
-  public function __construct(ConfigFactoryInterface $config_factory, ContainerAwareEventDispatcher $event_dispatcher, CacheBackendInterface $cache) {
+  public function __construct(ConfigFactoryInterface $config_factory, EventDispatcherInterface $event_dispatcher, CacheBackendInterface $cache) {
     $this->config = $config_factory->get('advagg.settings');
     $this->eventDispatcher = $event_dispatcher;
     $this->cache = $cache;
